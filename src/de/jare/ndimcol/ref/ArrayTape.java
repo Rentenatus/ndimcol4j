@@ -835,10 +835,13 @@ public class ArrayTape<T> implements ArrayMovie<T> {
      * the removed element, or -1 if the element was not found.
      *
      * <p>
+     * Only in Reflection, not in Primitives:
+     * 
      * Defensive guard: this collection does not provide {@code remove(int)}; an {@link Integer} argument is therefore
      * almost always an autoboxed index intended for {@link #removeAt(int)}. When an {@code Integer} is passed while the
      * first element of this ArrayTape is not an {@code Integer}, an {@link IllegalStateException} is thrown instead of
      * silently removing nothing. The guard is skipped for empty tapes and when the first element is {@code null}.</p>
+     *
      *
      * @param element the element to be removed from the ArrayTape
      * @return the index of the removed element, or -1 if the element was not found
@@ -849,6 +852,7 @@ public class ArrayTape<T> implements ArrayMovie<T> {
         if (isEmpty()) {
             return false;
         }
+        //noprim.start  
         if (element instanceof Integer) {
             final Object probe = elementData[0];
             if (probe != null && !(probe instanceof Integer)) {
@@ -856,6 +860,7 @@ public class ArrayTape<T> implements ArrayMovie<T> {
                         + probe.getClass().getName() + ". If an index was intended, use removeAt(int) instead.");
             }
         }
+        //noprim.ende
         int index = indexOf(element);
         if (index < 0) {
             return false;

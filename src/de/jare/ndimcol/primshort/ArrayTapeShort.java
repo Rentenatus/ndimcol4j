@@ -815,13 +815,26 @@ public class ArrayTapeShort implements ArrayMovieShort {
      * Removes the first occurrence of the specified element from the ArrayTape, if it is present. Returns the index of
      * the removed element, or -1 if the element was not found.
      *
+     * <p>
+     * Only in Reflection, not in Primitives:
+     * 
+     * Defensive guard: this collection does not provide {@code remove(int)}; an {@link Integer} argument is therefore
+     * almost always an autoboxed index intended for {@link #removeAt(int)}. When an {@code Integer} is passed while the
+     * first element of this ArrayTape is not an {@code Integer}, an {@link IllegalStateException} is thrown instead of
+     * silently removing nothing. The guard is skipped for empty tapes and when the first element is {@code null}.</p>
+     *
+     *
      * @param element the element to be removed from the ArrayTape
      * @return the index of the removed element, or -1 if the element was not found
+     * @throws IllegalStateException if an {@code Integer} is passed while the elements are not {@code Integer}s
      */
     // #### This code has been generated. Please do not make any changes here.
     // #### Modify package 'de.jare.ndimcol.ref' and use 'GeneratePrimitiveJavaFiles'
     @Override
     public boolean remove(short element) {
+        if (isEmpty()) {
+            return false;
+        }
         int index = indexOf(element);
         if (index < 0) {
             return false;
