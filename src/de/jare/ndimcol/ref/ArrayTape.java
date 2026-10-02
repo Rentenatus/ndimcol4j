@@ -834,11 +834,28 @@ public class ArrayTape<T> implements ArrayMovie<T> {
      * Removes the first occurrence of the specified element from the ArrayTape, if it is present. Returns the index of
      * the removed element, or -1 if the element was not found.
      *
+     * <p>
+     * Defensive guard: this collection does not provide {@code remove(int)}; an {@link Integer} argument is therefore
+     * almost always an autoboxed index intended for {@link #removeAt(int)}. When an {@code Integer} is passed while the
+     * first element of this ArrayTape is not an {@code Integer}, an {@link IllegalStateException} is thrown instead of
+     * silently removing nothing. The guard is skipped for empty tapes and when the first element is {@code null}.</p>
+     *
      * @param element the element to be removed from the ArrayTape
      * @return the index of the removed element, or -1 if the element was not found
+     * @throws IllegalStateException if an {@code Integer} is passed while the elements are not {@code Integer}s
      */
     @Override
     public boolean remove(Object element) {
+        if (isEmpty()) {
+            return false;
+        }
+        if (element instanceof Integer) {
+            final Object probe = elementData[0];
+            if (probe != null && !(probe instanceof Integer)) {
+                throw new IllegalStateException("Integer passed to remove(Object) while elements are of type "
+                        + probe.getClass().getName() + ". If an index was intended, use removeAt(int) instead.");
+            }
+        }
         int index = indexOf(element);
         if (index < 0) {
             return false;
