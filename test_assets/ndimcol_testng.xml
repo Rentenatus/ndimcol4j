@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="ndimcol" verbose="1">
+    <test name="ndimcol-tests">
+        <classes>
+            <class name="de.jare.ndimcol.ArraySeasonHashableNGTest"/>
+            <class name="de.jare.ndimcol.ArraySeasonNGTest"/>
+            <class name="de.jare.ndimcol.ArrayTapeHashableNGTest"/>
+            <class name="de.jare.ndimcol.ArrayTapeNGTest"/>
+            <class name="de.jare.ndimcol.IteratorWalkerNGTest"/>
+            <class name="de.jare.ndimcol.ListSeasonNGTest"/>
+            <class name="de.jare.ndimcol.MethodAddAllNGTest"/>
+            <class name="de.jare.ndimcol.MethodForEachNGTest"/>
+            <class name="de.jare.ndimcol.MethodValidateNGTest"/>
+            <class name="de.jare.ndimcol.RandomTreeSetTest"/>
+            <class name="de.jare.ndimcol.SortedSeasonSetNGTest"/>
+            <class name="de.jare.jme.meshglue.GluedMeshNGTest"/>
+        </classes>
+    </test>
+</suite>

@@ -128,7 +128,7 @@ public class GluedMesh {
         if (index < 0) {
             return false;
         }
-        atoms.remove(index);
+        atoms.removeAt(index);
         if (atom.getAtomOffset() < 0) {
             return false;
         }
