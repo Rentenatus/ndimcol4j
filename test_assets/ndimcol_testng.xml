@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  The TestNG suite of ndimcol (the run recipe of the repository).
+
+  The tests resolve their asset files relative to the working directory, so run it from
+  THIS directory (test_assets):
+
+      cd test_assets
+      java -cp <test classes>;<main classes>;<testng jars> org.testng.TestNG ndimcol_testng.xml
+
+  All test classes are listed explicitly - test/sandkasten/ holds main()-only generators
+  and is not part of the suite. Maven/surefire runs this suite with
+  workingDirectory=test_assets (see pom.xml).
+-->
 <suite name="ndimcol" verbose="1">
+
     <test name="ndimcol-tests">
         <classes>
             <class name="de.jare.ndimcol.ArraySeasonHashableNGTest"/>

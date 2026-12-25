@@ -2,4 +2,11 @@
 .aider.input.history
 .venv/
 target/
-test-output/
+
+# TestNG report output
+test_assets/test-output/
+test_assets/test-output-baseline/
+
+# scratch output of local test runs at repo root
+/out*/
+/test-output/

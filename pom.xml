@@ -30,6 +30,13 @@
         <directory>${project.basedir}/target</directory>
         <sourceDirectory>${project.basedir}/src</sourceDirectory>
         <testSourceDirectory>${project.basedir}/test</testSourceDirectory>
+        <!-- test assets written by the suite (workingDirectory=test_assets):
+             declared as an external test resource root so the IDE/SDK shows the folder in the project view -->
+        <testResources>
+            <testResource>
+                <directory>${project.basedir}/test_assets/out</directory>
+            </testResource>
+        </testResources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -37,6 +44,7 @@
                 <version>3.0.0-M8</version>
                 <configuration>
                     <useModulePath>false</useModulePath>
+                    <workingDirectory>${project.basedir}/test_assets</workingDirectory>
                     <!-- TestNG suite: all *NGTest/*Test classes under test/ (sandkasten/ holds main()-only generators and is excluded) -->
                     <suiteXmlFiles>
                         <suiteXmlFile>test_assets/ndimcol_testng.xml</suiteXmlFile>

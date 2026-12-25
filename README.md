@@ -7,6 +7,19 @@ ArraySeason is the basis for SortedSeasonSet, which, despite binary search, can 
 
 ---
 
+## Build & Test
+
+Maven project (Java 21, TestNG): main sources in `src/`, tests in `test/`, the TestNG suite in
+`test_assets/ndimcol_testng.xml`, build output in `target/`.
+
+    mvn clean test
+
+Run the suite by hand from `test_assets/`: 
+
+    cd test_assets
+    java -cp <test-classes>;<classes>;<testng jars> org.testng.TestNG ndimcol_testng.xml
+
+---
 
 ## Support 🐾
 If you like my projects, consider [supporting my work](https://github.com/sponsors/Rentenatus) (and feeding Mistral 🐱)! 
